@@ -1,76 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081426">
-<meta name="description" content="SPANKY X COMMANDER — the community mission control for the SPANKY ARMY.">
-<title>SPANKY X COMMANDER</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div id="loginScreen" class="login-screen">
-  <div class="login-card">
-    <div class="brand-mark">B<span>o</span>S</div>
-    <p class="eyebrow">BANK OF SPANKY · MEMBER ACCESS</p>
-    <h1>SPANKY <em>HOLDER</em></h1>
-    <p class="login-copy">Your access point to the SPANKY ARMY mission control.</p>
-    <form id="loginForm">
-      <label for="username">USERNAME</label><input id="username" autocomplete="username" value="SPANKY" required>
-      <label for="accessCode">ACCESS CODE</label><input id="accessCode" type="password" autocomplete="current-password" placeholder="Enter your access code" required>
-      <p id="loginError" class="error" aria-live="polite"></p>
-      <button class="primary-btn full" type="submit">ENTER THE COMMAND CENTER <span>↗</span></button>
-    </form>
-    <div class="login-foot"><span class="pulse"></span> SPANKY NETWORK · MEMBER GATE</div>
-  </div>
-  <div class="login-orbit orbit-one"></div><div class="login-orbit orbit-two"></div>
-</div>
-<div id="appShell" class="app-shell hidden">
-  <aside class="sidebar">
-    <a class="brand" href="#"><span class="brand-icon">B<span>o</span>S</span><span><b>SPANKY</b><small>X COMMANDER</small></span></a>
-    <div class="side-label">MISSION CONTROL</div>
-    <nav id="sideNav">
-      <button class="nav-item active" data-view="overview"><span>◈</span> Overview</button>
-      <button class="nav-item" data-view="missions"><span>✦</span> Mission board <i id="missionNavCount">0</i></button>
-      <button class="nav-item" data-view="tweets"><span>▤</span> Tweet command</button>
-      <button class="nav-item" data-view="activity"><span>◷</span> My activity</button>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="network-card"><span class="pulse"></span><div><b>NETWORK STATUS</b><small id="networkStatus">Connecting…</small></div></div>
-      <a href="https://shopelevateworld-hash.github.io/bank-of-spanky/planner.html?utm_source=chatgpt.com" target="_blank" rel="noopener">OPEN MAIN PLANNER ↗</a>
-      <a href="https://discord.com/invite/kP3ekvYs7V" target="_blank" rel="noopener">JOIN THE DISCORD ↗</a>
-      <button id="logoutBtn" class="logout-btn">↪ SIGN OUT</button>
-    </div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><div><span class="eyebrow">BANK OF SPANKY / COMMUNITY OPERATIONS</span><div class="top-title">COMMAND CENTER <span class="live-tag"><i></i> LIVE FEED</span></div></div><div class="top-right"><div class="member-chip"><span class="avatar">S</span><span><b>SPANKY HOLDER</b><small>COMMUNITY MEMBER</small></span></div><button id="refreshBtn" class="icon-btn" aria-label="Refresh feed" title="Refresh feed">⟳</button></div></header>
-    <div id="alertBar" class="alert-bar hidden" role="status"><span class="alert-symbol">✦</span><div><b id="alertTitle">COMMAND UPDATE</b><small id="alertText"></small></div><span id="alertTime" class="alert-time"></span></div>
-    <section id="view-overview" class="view active">
-      <div class="hero"><div><p class="eyebrow">THE SPANKY ARMY · YOUR MISSION STARTS HERE</p><h1>WELCOME TO<br><em>THE COMMAND CENTER.</em></h1><p class="hero-copy">The timeline is the battlefield. The community is the force.<br>Pick a mission, back the Bank and make some noise.</p><div class="hero-cta"><button class="primary-btn" data-go="missions">VIEW ACTIVE MISSIONS ↗</button><button class="secondary-btn" data-go="tweets">OPEN TWEET COMMAND</button></div></div><div class="hero-art"><div class="radar"><div class="radar-ring ring-a"></div><div class="radar-ring ring-b"></div><div class="radar-ring ring-c"></div><div class="radar-cross"></div><div class="radar-core">BoS</div><span class="radar-dot dot-a"></span><span class="radar-dot dot-b"></span><span class="radar-dot dot-c"></span></div><span class="radar-caption">SPANKY ARMY / ONLINE</span></div></div>
-      <div class="stats-grid"><article class="stat-card"><span>AVAILABLE MISSIONS</span><b id="statAvailable">—</b><small>Ready to claim</small></article><article class="stat-card"><span>MY COMPLETED MISSIONS</span><b id="statCompleted">0</b><small>Your contribution</small></article><article class="stat-card"><span>APPROVED TWEETS</span><b id="statTweets">0</b><small>Ready to amplify</small></article><article class="stat-card"><span>NETWORK</span><b class="network-live">LIVE</b><small>Feed connection</small></article></div>
-      <div class="section-heading"><div><p class="eyebrow">YOUR NEXT MOVE</p><h2>ACTIVE MISSIONS</h2></div><button class="text-btn" data-go="missions">ALL MISSIONS ↗</button></div>
-      <div id="overviewMissions" class="mission-grid"></div>
-      <div class="section-heading"><div><p class="eyebrow">FRESH FROM THE BANK</p><h2>THE LATEST COMMANDS</h2></div><button class="text-btn" data-go="tweets">OPEN TWEET FEED ↗</button></div>
-      <div id="overviewTweets" class="tweet-list"></div>
-    </section>
-    <section id="view-missions" class="view">
-      <div class="page-heading"><p class="eyebrow">SPANKY ARMY / FIELD ORDERS</p><h1>MISSION <em>BOARD</em></h1><p>Claim a task, complete the move and submit your proof for review.</p></div>
-      <div class="filter-row"><span class="filter-label">ACTIVE OPERATIONS</span><span id="missionCount" class="muted"></span></div><div id="allMissions" class="mission-grid"></div>
-    </section>
-    <section id="view-tweets" class="view">
-      <div class="page-heading"><p class="eyebrow">APPROVED CONTENT / READ-ONLY FEED</p><h1>TWEET <em>COMMAND</em></h1><p>Official Bank posts. Copy the approved text, open X and help move the message.</p></div>
-      <div class="read-only-note"><span>▣</span> MEMBER FEED · READ ONLY <small>Only approved content is shown here. Members cannot edit or delete posts.</small></div>
-      <div id="tweetFeed" class="tweet-list"></div>
-    </section>
-    <section id="view-activity" class="view">
-      <div class="page-heading"><p class="eyebrow">YOUR CONTRIBUTION / FIELD RECORD</p><h1>MY <em>ACTIVITY</em></h1><p>Your claimed missions and submitted proof on this device.</p></div>
-      <div class="activity-summary"><div><b id="activityClaimed">0</b><small>CLAIMED</small></div><div><b id="activitySubmitted">0</b><small>SUBMITTED</small></div><div><b id="activityDone">0</b><small>COMPLETED</small></div></div>
-      <div id="activityList" class="activity-list"></div>
-    </section>
-    <footer class="footer"><span>© BANK OF SPANKY · SPANKY ARMY</span><span>NOT YOUR MONEY. YOUR MISSION.</span></footer>
-  </main>
-</div>
-<div id="proofModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="proofTitle"><div class="modal-card"><button id="closeProof" class="modal-close" aria-label="Close">×</button><p class="eyebrow">MISSION REPORT / SUBMISSION</p><h2 id="proofTitle">SUBMIT <em>PROOF</em></h2><p id="proofMissionName" class="muted"></p><label for="proofInput">PROOF LINK OR DETAILS</label><textarea id="proofInput" rows="4" placeholder="Paste your X post link or describe the completed action…"></textarea><div class="modal-actions"><button id="cancelProof" class="secondary-btn">CANCEL</button><button id="submitProof" class="primary-btn">SEND FOR REVIEW ↗</button></div></div></div>
-<script src="app.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080706"><meta name="description" content="SPANKY X COMMANDER — member publishing calendar"><title>SPANKY X COMMANDER — BANK OF SPANKY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body>
+<div id="loginScreen" class="login-screen"><div class="login-card"><div class="brand-mark">B<span>o</span>S</div><p class="eyebrow">BANK OF SPANKY · MEMBER ACCESS</p><h1>SPANKY <em>HOLDER</em></h1><p class="login-copy">Your read-only window into the BANK OF SPANKY publishing calendar.</p><form id="loginForm"><label for="username">USERNAME</label><input id="username" autocomplete="username" value="SPANKY" required><label for="accessCode">ACCESS CODE</label><input id="accessCode" type="password" autocomplete="current-password" placeholder="Enter your access code" required><p id="loginError" class="error" aria-live="polite"></p><button class="btn gold full" type="submit">ENTER THE COMMAND CENTER ↗</button></form><div class="login-foot"><span class="pulse"></span> SPANKY NETWORK · MEMBER ACCESS</div></div></div>
+<div id="appShell" class="shell hidden"><header class="top"><a class="brand" href="#"><span class="brand-mark smallmark">B<span>o</span>S</span><span><small>BANK OF</small><b>SPANKY</b></span></a><div class="top-actions"><span class="pillnote">MEMBER VIEW · READ ONLY</span><span id="networkStatus" class="network-status">CONNECTING…</span><button class="btn small" id="refreshBtn">↻ Refresh</button><button class="btn small" id="logoutBtn">Sign out</button></div></header>
+<section class="hero"><div><div class="eyebrow">SOCIAL OPERATIONS / MEMBER PUBLISHING CALENDAR</div><h1>X CONTENT <em>COMMAND CENTER</em></h1><p>See the Bank’s approved publishing schedule, daily content and visual briefs.<br>Your member view is read-only. The admin planner controls all changes.</p></div><div class="hero-stamp">BoS<br><small>SPANKY ARMY</small></div></section>
+<div class="stats"><article class="stat"><span>VISIBLE TWEETS</span><strong id="statTotal">0</strong><small>Approved / published</small></article><article class="stat"><span>THIS WEEK</span><strong id="statWeek">0</strong><small>Scheduled commands</small></article><article class="stat"><span>CATEGORIES</span><strong id="statCategories">0</strong><small>Active content themes</small></article><article class="stat"><span>FEED STATUS</span><strong id="statFeed">LIVE</strong><small id="updatedAt">Waiting for sync</small></article></div>
+<div id="alertBar" class="alert hidden"><b id="alertTitle">COMMAND UPDATE</b><span id="alertText"></span><small id="alertTime"></small></div>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">WEEKLY PUBLISHING CALENDAR</div><h2>Publishing calendar</h2><p>Approved / published content · member view · manual publishing by the Bank</p></div><div class="weekcontrols"><button class="btn small" id="prevWeek">← Prev</button><button class="btn small" id="thisWeek">This week</button><button class="btn small" id="nextWeek">Next →</button></div></div><div class="weeklabel" id="weekLabel">Loading week…</div><div class="calendar" id="calendar"></div></section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">DAILY PLANNER OVERVIEW</div><h2>Weekly rundown</h2><p>Each day’s approved posts, times, categories and visual direction.</p></div></div><div id="dailyPlan" class="daily-plan"></div></section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">MEMBER PUBLISHING QUEUE</div><h2>Weekly queue</h2><p>Review the approved content and use the copy / X links to participate.</p></div><span class="readonly">READ ONLY · NO EDITING</span></div><div class="toolbar"><input id="queueSearch" placeholder="Search tweet text or visual brief…"><select id="categoryFilter"><option value="">All categories</option></select><select id="statusFilter"><option value="">All visible statuses</option><option value="ready">Approved / ready</option><option value="published">Published</option></select></div><div id="weekCards" class="queue"></div></section>
+<footer class="footnote">© BANK OF SPANKY · SPANKY ARMY <span>NOT YOUR MONEY. YOUR MISSION.</span><br>Changes are managed by the official BANK OF SPANKY admin planner.</footer></div><script src="app.js"></script></body></html>
