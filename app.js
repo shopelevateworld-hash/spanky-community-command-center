@@ -2,7 +2,7 @@
 "use strict";
 const ACCESS_USER = "SPANKY";
 const ACCESS_CODE = "BoS2915";
-const FEED_URL = "./feed.json";
+const FEED_URL = "https://bank-of-spanky.shopelevateworld.workers.dev/api/community/feed";
 const MEMBER_KEY = "bos_commander_member_v1";
 const ACTIVITY_KEY = "bos_commander_activity_v1";
 const $ = id => document.getElementById(id);
