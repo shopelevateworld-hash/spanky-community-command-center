@@ -18,7 +18,7 @@
   background:
     linear-gradient(90deg,rgba(3,10,25,.94) 0%,rgba(4,14,32,.78) 43%,rgba(4,14,32,.18) 100%),
     linear-gradient(0deg,rgba(4,12,27,.5),transparent 55%),
-    url("https://raw.githubusercontent.com/shopelevateworld-hash/spanky-community-command-center/main/images/BoS%20Command%20Center%20%E2%80%93%20Members%20Room.png") center 44%/cover no-repeat;
+    url("./images/BoS%20Command%20Center%20%E2%80%93%20Members%20Room.png") center 44%/cover no-repeat;
   box-shadow:0 24px 60px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.05);
 }
 .hero:after{
@@ -41,4 +41,4 @@
 }
 
 /* Ensure the Members Room artwork is loaded as the hero image */
-.hero{background-image:linear-gradient(90deg,rgba(3,10,25,.88) 0%,rgba(4,14,32,.58) 42%,rgba(4,14,32,.08) 100%),linear-gradient(0deg,rgba(4,12,27,.28),transparent 60%),url("https://raw.githubusercontent.com/shopelevateworld-hash/spanky-community-command-center/main/images/BoS%20Command%20Center%20%E2%80%93%20Members%20Room.png");background-position:center,center,center 44%;background-size:auto,auto,cover;background-repeat:no-repeat;}
+.hero{background-image:linear-gradient(90deg,rgba(3,10,25,.88) 0%,rgba(4,14,32,.58) 42%,rgba(4,14,32,.08) 100%),linear-gradient(0deg,rgba(4,12,27,.28),transparent 60%),url("./images/BoS%20Command%20Center%20%E2%80%93%20Members%20Room.png");background-position:center,center,center 44%;background-size:auto,auto,cover;background-repeat:no-repeat;}
