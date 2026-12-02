@@ -1,13 +1,88 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07152e"><meta name="description" content="SPANKY X COMMANDER — member publishing calendar"><title>SPANKY X COMMANDER — BANK OF SPANKY</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body>
-<div id="loginScreen" class="login-screen"><div class="login-card"><img class="login-logo" src="https://raw.githubusercontent.com/shopelevateworld-hash/bank-of-spanky/main/assets/images/logo.png" alt="Bank of Spanky logo"><p class="eyebrow">♠ BANK OF SPANKY · PRIVATE MEMBERS CLUB ♠</p><h1>THE SPANKY <em>LOUNGE</em></h1><p class="login-copy">Your front-row seat to the Bank’s approved content, weekly action and member missions.</p><form id="loginForm"><label for="username">USERNAME</label><input id="username" autocomplete="username" value="SPANKY" required><label for="accessCode">ACCESS CODE</label><input id="accessCode" type="password" autocomplete="current-password" placeholder="Enter your access code" required><p id="loginError" class="error" aria-live="polite"></p><button class="btn gold full" type="submit">ENTER THE LOUNGE ♠</button></form><div class="login-foot"><span class="pulse"></span> SPANKY NETWORK · PRIVATE TABLE</div></div></div>
-<div id="appShell" class="shell hidden"><header class="top"><a class="brand" href="#"><img class="header-logo" src="https://raw.githubusercontent.com/shopelevateworld-hash/bank-of-spanky/main/assets/images/logo.png" alt="BoS"><span><small>BANK OF</small><b>SPANKY <i>♠</i></b></span></a><div class="top-actions"><span class="pillnote">♠ MEMBER TABLE · READ ONLY</span><span id="networkStatus" class="network-status">CONNECTING…</span><button class="btn small" id="refreshBtn">↻ Refresh</button><button class="btn small" id="logoutBtn">Sign out</button></div></header>
-<section class="hero"><div class="hero-copy"><div class="eyebrow">♠ PRIVATE CLUB / MEMBER PUBLISHING FLOOR ♠</div><h1>THE <em>SPANKY</em><br>COMMAND ROOM</h1><p>Welcome to the Bank’s inner circle. Your approved publishing schedule, member missions and vault access start here.<br>Your publishing view is read-only. The admin planner controls all content changes.</p><div class="hero-ribbon">♠ &nbsp; THE HOUSE ALWAYS WINS &nbsp; ♦ &nbsp; NOT YOUR MONEY. YOUR MISSION. &nbsp; ♠</div></div><aside class="member-profile"><div class="profile-kicker">♠ YOUR VAULT PASS ♠</div><div class="nft-placeholder"><img src="https://raw.githubusercontent.com/shopelevateworld-hash/bank-of-spanky/main/assets/images/logo.png" alt="Bank of Spanky NFT placeholder"><span>NFT PREVIEW</span></div><h3>SPANKY MEMBER</h3><div class="wallet-state"><span class="wallet-dot"></span><span>WALLET NOT CONNECTED</span></div><p>Connect your wallet when member wallet access goes live to display your verified NFT and wallet address.</p><div class="profile-foot">VAULT ID · MEMBER ACCESS</div></aside><div class="hero-stamp"><span>♠</span><b>BoS</b><small>THE HOUSE OF SPANKY</small><span>♦</span></div></section>
-<section class="member-hub"><article class="hub-card"><div class="hub-icon">♛</div><div class="eyebrow">THE CREW</div><h2>TEAM COUNT</h2><p>See the SPANKY ARMY grow. Member numbers and crew milestones will appear here.</p><span class="coming-soon">COMING SOON</span></article><article class="hub-card"><div class="hub-icon">⚜</div><div class="eyebrow">YOUR NEXT MOVE</div><h2>MISSIONS &amp; REWARDS</h2><p>New missions, community challenges and reward drops will be announced in this room.</p><span class="coming-soon">COMING SOON</span></article><a class="hub-card discord-card" href="https://discord.com/invite/kP3ekvYs7V" target="_blank" rel="noopener"><div class="hub-icon">♠</div><div class="eyebrow">JOIN THE INNER CIRCLE</div><h2>CONNECT ON DISCORD</h2><p>Meet the SPANKY ARMY, follow community updates and get involved in the conversation.</p><span class="discord-link">ENTER THE COMMUNITY ↗</span></a></section>
-<div class="stats"><article class="stat"><span>VISIBLE TWEETS</span><strong id="statTotal">0</strong><small>Approved / published</small></article><article class="stat"><span>THIS WEEK</span><strong id="statWeek">0</strong><small>Scheduled commands</small></article><article class="stat"><span>CATEGORIES</span><strong id="statCategories">0</strong><small>Active content themes</small></article><article class="stat"><span>FEED STATUS</span><strong id="statFeed">LIVE</strong><small id="updatedAt">Waiting for sync</small></article></div>
-<div id="alertBar" class="alert hidden"><b id="alertTitle">COMMAND UPDATE</b><span id="alertText"></span><small id="alertTime"></small></div>
-<section class="panel"><div class="panel-head"><div><div class="eyebrow">WEEKLY PUBLISHING CALENDAR</div><h2>Publishing calendar</h2><p>Approved / published content · member view · manual publishing by the Bank</p></div><div class="weekcontrols"><button class="btn small" id="prevWeek">← Prev</button><button class="btn small" id="thisWeek">This week</button><button class="btn small" id="nextWeek">Next →</button></div></div><div class="weeklabel" id="weekLabel">Loading week…</div><div class="calendar" id="calendar"></div></section>
-<section class="panel"><div class="panel-head"><div><div class="eyebrow">DAILY PLANNER OVERVIEW</div><h2>Weekly rundown</h2><p>Each day’s approved posts, times, categories and visual direction.</p></div></div><div id="dailyPlan" class="daily-plan"></div></section>
-<section class="panel"><div class="panel-head"><div><div class="eyebrow">MEMBER PUBLISHING QUEUE</div><h2>Weekly queue</h2><p>Review the approved content and use the copy / X links to participate.</p></div><span class="readonly">READ ONLY · NO EDITING</span></div><div class="toolbar"><input id="queueSearch" placeholder="Search tweet text or visual brief…"><select id="categoryFilter"><option value="">All categories</option></select><select id="statusFilter"><option value="">All visible statuses</option><option value="ready">Approved / ready</option><option value="published">Published</option></select></div><div id="weekCards" class="queue"></div></section>
-<footer class="footnote">♠ BANK OF SPANKY · THE HOUSE ALWAYS WINS ♠ <span>NOT YOUR MONEY. YOUR MISSION.</span><br>Changes are managed by the official BANK OF SPANKY admin planner.</footer></div><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07152e">
+<meta name="description" content="The SPANKY Command Room — private Bank of Spanky member dashboard">
+<title>THE SPANKY COMMAND ROOM | BANK OF SPANKY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-ornament">♠ &nbsp; ♦ &nbsp; ♣</div>
+    <img class="login-logo" src="https://raw.githubusercontent.com/shopelevateworld-hash/bank-of-spanky/main/assets/images/logo.png" alt="Bank of Spanky">
+    <p class="eyebrow">BANK OF SPANKY · PRIVATE MEMBERS CLUB</p>
+    <h1>THE SPANKY <em>LOUNGE</em></h1>
+    <p class="login-copy">Your private access to the Bank’s approved content, community missions and member updates.</p>
+    <form id="loginForm">
+      <label for="username">MEMBER USERNAME</label><input id="username" autocomplete="username" value="SPANKY" required>
+      <label for="accessCode">VAULT ACCESS CODE</label><input id="accessCode" type="password" autocomplete="current-password" placeholder="Enter your access code" required>
+      <p id="loginError" class="error" aria-live="polite"></p>
+      <button class="btn gold full" type="submit">UNLOCK THE COMMAND ROOM <span>♠</span></button>
+    </form>
+    <div class="login-foot"><span class="pulse"></span> PRIVATE TABLE · MEMBER ACCESS ONLY</div>
+  </div>
+</div>
+<div id="appShell" class="shell hidden">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Bank of Spanky home"><img class="header-logo" src="https://raw.githubusercontent.com/shopelevateworld-hash/bank-of-spanky/main/assets/images/logo.png" alt=""><span><small>BANK OF</small><b>SPANKY <i>♠</i></b></span></a>
+    <div class="top-actions"><span class="member-tag">♠ MEMBER ACCESS · READ ONLY</span><span id="networkStatus" class="network-status">CONNECTING…</span><button class="btn small" id="refreshBtn">↻ REFRESH</button><button class="btn small quiet" id="logoutBtn">SIGN OUT</button></div>
+  </header>
+
+  <main>
+    <section class="command-hero">
+      <div class="hero-art"></div><div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow">♠ THE PRIVATE MEMBER FLOOR ♠</div>
+        <h1>THE <em>SPANKY</em><br>COMMAND ROOM</h1>
+        <p>Welcome to the inner circle. Your approved publishing schedule, member missions and vault access start here.</p>
+        <div class="hero-seal">♠ &nbsp; THE HOUSE ALWAYS WINS &nbsp; ♦</div>
+      </div>
+      <aside class="member-card">
+        <div class="member-card-title">YOUR VAULT PASS</div>
+        <div class="nft-frame"><img src="https://raw.githubusercontent.com/shopelevateworld-hash/bank-of-spanky/main/assets/images/logo.png" alt="Bank of Spanky NFT preview"><span>NFT PREVIEW</span></div>
+        <h2>SPANKY MEMBER</h2>
+        <div class="wallet-status"><i></i> WALLET NOT CONNECTED</div>
+        <p>Your verified NFT and wallet address will appear here when wallet connection is enabled.</p>
+        <div class="member-card-foot">MEMBER ID · VAULT ACCESS</div>
+      </aside>
+      <div class="hero-corner">♠ ♦ ♣ ♥</div>
+    </section>
+
+    <section class="quick-grid" aria-label="Member community">
+      <article class="quick-card"><div class="quick-symbol">♛</div><div class="eyebrow">THE CREW</div><h2>TEAM COUNT</h2><p>Track the growth of the SPANKY ARMY and celebrate crew milestones.</p><span class="soon">COMING SOON</span></article>
+      <article class="quick-card"><div class="quick-symbol">⚜</div><div class="eyebrow">YOUR NEXT MOVE</div><h2>MISSIONS &amp; REWARDS</h2><p>Community missions, challenges and reward drops will be announced here.</p><span class="soon">COMING SOON</span></article>
+      <a class="quick-card discord-card" href="https://discord.com/invite/kP3ekvYs7V" target="_blank" rel="noopener"><div class="quick-symbol">♠</div><div class="eyebrow">JOIN THE INNER CIRCLE</div><h2>CONNECT ON DISCORD</h2><p>Meet the SPANKY ARMY, follow updates and join the conversation.</p><span class="discord-cta">ENTER THE COMMUNITY ↗</span></a>
+    </section>
+
+    <section class="stats-grid" aria-label="Publishing statistics">
+      <article class="stat-card"><span>VISIBLE TWEETS</span><strong id="statTotal">0</strong><small>Approved / published</small></article>
+      <article class="stat-card"><span>THIS WEEK</span><strong id="statWeek">0</strong><small>Scheduled commands</small></article>
+      <article class="stat-card"><span>CATEGORIES</span><strong id="statCategories">0</strong><small>Active content themes</small></article>
+      <article class="stat-card"><span>FEED STATUS</span><strong id="statFeed">LIVE</strong><small id="updatedAt">Waiting for sync</small></article>
+    </section>
+
+    <div id="alertBar" class="alert hidden"><b id="alertTitle">COMMAND UPDATE</b><span id="alertText"></span><small id="alertTime"></small></div>
+
+    <section class="content-panel">
+      <div class="section-heading"><div><div class="eyebrow">01 / WEEKLY OPERATIONS</div><h2>Publishing calendar</h2><p>Approved and published content · member view · no editing</p></div><div class="weekcontrols"><button class="btn small" id="prevWeek">← PREV</button><button class="btn small" id="thisWeek">THIS WEEK</button><button class="btn small" id="nextWeek">NEXT →</button></div></div>
+      <div class="weeklabel" id="weekLabel">Loading week…</div><div class="calendar" id="calendar"></div>
+    </section>
+
+    <section class="content-panel">
+      <div class="section-heading"><div><div class="eyebrow">02 / DAILY INTELLIGENCE</div><h2>Weekly rundown</h2><p>Daily posts, publishing times, categories and creative direction.</p></div></div>
+      <div id="dailyPlan" class="daily-plan"></div>
+    </section>
+
+    <section class="content-panel">
+      <div class="section-heading"><div><div class="eyebrow">03 / MEMBER CONTENT</div><h2>Weekly queue</h2><p>Review approved posts and use the copy or X shortcuts to participate.</p></div><span class="readonly">READ ONLY · NO EDITING</span></div>
+      <div class="toolbar"><input id="queueSearch" placeholder="Search tweet text or visual brief…" aria-label="Search posts"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select><select id="statusFilter" aria-label="Filter by status"><option value="">All visible statuses</option><option value="ready">Approved / ready</option><option value="published">Published</option></select></div>
+      <div id="weekCards" class="queue"></div>
+    </section>
+  </main>
+  <footer class="footer"><span>♠ BANK OF SPANKY · THE HOUSE ALWAYS WINS ♠</span><span>NOT YOUR MONEY. YOUR MISSION.</span><small>Content is managed by the official BANK OF SPANKY admin planner.</small></footer>
+</div>
+<script src="app.js"></script>
+</body></html>
