@@ -42,3 +42,42 @@
 
 /* Ensure the Members Room artwork is loaded as the hero image */
 .hero{background-image:linear-gradient(90deg,rgba(3,10,25,.88) 0%,rgba(4,14,32,.58) 42%,rgba(4,14,32,.08) 100%),linear-gradient(0deg,rgba(4,12,27,.28),transparent 60%),url("./images/BoS%20Command%20Center%20%E2%80%93%20Members%20Room.png");background-position:center,center,center 44%;background-size:auto,auto,cover;background-repeat:no-repeat;}
+
+
+/* Command Room gold banner, member vault pass and future community hub */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 235px 132px;
+  align-items:center;
+  gap:26px;
+  border:1px solid rgba(239,199,119,.78);
+  box-shadow:0 24px 60px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,226,166,.12),0 0 32px rgba(215,173,98,.13);
+}
+.hero:before{content:"♠  ♦  ♣  ♥";position:absolute;right:25px;top:20px;color:rgba(245,217,156,.32);font:700 19px Georgia;letter-spacing:.5em;z-index:1;pointer-events:none}
+.hero-copy{max-width:680px;position:relative;z-index:2}
+.hero .eyebrow{color:#f5d99c;text-shadow:0 1px 8px #000}
+.hero h1{color:#fff4d8;letter-spacing:.025em}
+.hero h1 em{color:#f5d99c;text-shadow:0 0 22px rgba(245,217,156,.35)}
+.hero-ribbon{display:inline-block;margin-top:22px;padding:10px 14px;border:1px solid rgba(245,217,156,.62);border-radius:5px;background:linear-gradient(90deg,rgba(91,61,21,.7),rgba(12,24,44,.82));color:#f5d99c;font-size:9px;font-weight:800;letter-spacing:.13em;box-shadow:inset 0 1px rgba(255,255,255,.12),0 5px 18px #0005}
+.member-profile{position:relative;z-index:2;padding:17px 15px;border:1px solid rgba(245,217,156,.65);border-radius:14px;background:linear-gradient(145deg,rgba(7,20,40,.94),rgba(20,38,62,.9));box-shadow:8px 10px 25px #0008,inset 1px 1px rgba(255,255,255,.1);text-align:center;backdrop-filter:blur(8px)}
+.profile-kicker{font-size:8px;letter-spacing:.17em;color:#f5d99c;font-weight:800}
+.nft-placeholder{height:116px;width:100px;margin:13px auto 10px;border:1px solid #e8c477;border-radius:8px;background:radial-gradient(circle at 50% 30%,#274a70,#08152b 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 22px #d7ad6230,inset 0 0 15px #0008;transform:rotate(-2deg)}
+.nft-placeholder img{width:57px;height:57px;object-fit:contain;filter:drop-shadow(0 4px 8px #d7ad6260)}
+.nft-placeholder span{font-size:7px;letter-spacing:.16em;color:#f5d99c}
+.member-profile h3{font:700 17px var(--serif);letter-spacing:.08em;color:#fff;margin:8px 0}
+.wallet-state{display:flex;justify-content:center;align-items:center;gap:7px;color:#f0d49a;font-size:8px;letter-spacing:.1em;font-weight:800}
+.wallet-dot{width:7px;height:7px;border-radius:50%;background:#e2b96a;box-shadow:0 0 9px #e2b96a}
+.member-profile p{font-size:9px;line-height:1.6;color:#b4c4dc;margin:10px 0}
+.profile-foot{border-top:1px solid #d7ad6240;padding-top:9px;color:#8fa6c8;font-size:7px;letter-spacing:.15em}
+.member-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 23px}
+.hub-card{min-height:190px;padding:20px;border:1px solid rgba(215,173,98,.34);border-radius:15px;background:linear-gradient(145deg,#142c4d,#091a33);box-shadow:8px 9px 20px #0004,-4px -4px 14px #5582b20d;position:relative;overflow:hidden;transition:transform .2s,border-color .2s;display:block}
+.hub-card:hover{transform:translateY(-3px);border-color:rgba(245,217,156,.75)}
+.hub-icon{font:30px Georgia;color:#f5d99c;text-shadow:0 0 15px #d7ad6250;margin-bottom:10px}
+.hub-card .eyebrow{color:#d9bd83;font-size:8px}
+.hub-card h2{font:600 23px var(--serif);color:#fff1d2;margin:5px 0 8px}
+.hub-card p{font-size:10px;line-height:1.7;color:#aebed6;max-width:360px;margin:0 0 14px}
+.coming-soon,.discord-link{display:inline-block;font-size:8px;font-weight:800;letter-spacing:.13em;color:#f5d99c;border:1px solid #d7ad625e;padding:7px 9px;border-radius:4px;background:#d7ad6212}
+.discord-link{background:linear-gradient(135deg,#f5d99c,#bd8c3f);color:#14233b;border-color:#f5d99c}
+.discord-card{text-decoration:none}
+@media(max-width:1050px){.hero{grid-template-columns:minmax(0,1fr) 210px}.hero-stamp{display:none}}
+@media(max-width:700px){.hero{display:grid;grid-template-columns:1fr;min-height:auto;padding:27px 20px;gap:18px}.hero-copy{max-width:100%}.member-profile{max-width:260px;width:100%;justify-self:center}.hero-ribbon{font-size:7px;line-height:1.6}.member-hub{grid-template-columns:1fr}.hub-card{min-height:160px}.hero:before{font-size:14px;right:14px;top:12px}}
